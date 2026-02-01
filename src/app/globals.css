@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+:root {
+  --pixel-size: 4px;
+  --room-bg: #2a1f4e;
+  --floor-color: #5c4a3d;
+  --wall-color: #3d2d5a;
+}
+
+* {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+body {
+  background: #1a1a2e;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Pixel art button style */
+.pixel-btn {
+  background: #4a4e69;
+  border: 4px solid #22223b;
+  border-right-color: #9a8c98;
+  border-bottom-color: #9a8c98;
+  padding: 8px 16px;
+  font-family: monospace;
+  font-size: 14px;
+  color: #f2e9e4;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.pixel-btn:hover {
+  background: #5c6078;
+}
+
+.pixel-btn:active {
+  border: 4px solid #9a8c98;
+  border-right-color: #22223b;
+  border-bottom-color: #22223b;
+  transform: translate(2px, 2px);
+}
+
+/* Chip sprite animations */
+@keyframes idle-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes typing {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-1px) rotate(-2deg); }
+  75% { transform: translateY(-1px) rotate(2deg); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.1); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(20deg); }
+  75% { transform: rotate(-20deg); }
+}
+
+@keyframes think-pace {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(20px); }
+}
+
+@keyframes music-vibe {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-4px) rotate(5deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-10px); opacity: 0.8; }
+}
+
+@keyframes note-float {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-30px) rotate(20deg); opacity: 0; }
+}
+
+@keyframes fries-appear {
+  0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+  50% { transform: scale(1.2) rotate(10deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes eat {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.9); }
+}
+
+@keyframes bubble-pop {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Animation classes */
+.animate-idle { animation: idle-bob 2s ease-in-out infinite; }
+.animate-typing { animation: typing 0.3s ease-in-out infinite; }
+.animate-bounce { animation: bounce 0.5s ease-in-out infinite; }
+.animate-wiggle { animation: wiggle 0.3s ease-in-out infinite; }
+.animate-wave { animation: wave 0.5s ease-in-out 3; }
+.animate-think { animation: think-pace 3s ease-in-out infinite; }
+.animate-music { animation: music-vibe 0.5s ease-in-out infinite; }
+.animate-float { animation: float 2s ease-in-out infinite; }
+.animate-note { animation: note-float 1s ease-out forwards; }
+.animate-fries { animation: fries-appear 0.5s ease-out forwards; }
+.animate-eat { animation: eat 0.3s ease-in-out infinite; }
+.animate-bubble { animation: bubble-pop 0.3s ease-out forwards; }
+
+/* Day/night cycle colors */
+.time-morning { background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%); }
+.time-day { background: linear-gradient(135deg, #89CFF0 0%, #4682B4 100%); }
+.time-evening { background: linear-gradient(135deg, #ff6b6b 0%, #4a0080 100%); }
+.time-night { background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%); }
+
+/* Scanline effect for retro feel */
+.scanlines::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.1) 0px,
+    rgba(0, 0, 0, 0.1) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+}
